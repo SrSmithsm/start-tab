@@ -1,0 +1,10 @@
+# personal files that stay on this computer
+PLANO.md
+_old/
+data/meus-links-hubv9.json
+
+# editor / tooling
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db

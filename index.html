@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Start Tab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/templates.css" />
+</head>
+<body>
+<div class="wallpaper" id="wallpaper" aria-hidden="true" hidden></div>
+<div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="light-source" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<main class="app" id="app">
+  <!-- HOME -->
+  <section class="view view--home" id="view-home">
+    <header class="masthead">
+      <div class="widget widget--avatar" data-widget="avatar" hidden><button class="avatar" id="avatar-btn" type="button"></button></div>
+      <div class="widget widget--greeting" data-widget="greeting"><h1 class="greeting" id="greeting" aria-live="polite"></h1></div>
+      <div class="widget widget--clock clock" data-widget="clock">
+        <span class="clock__time" id="clock-time"></span>
+        <span class="clock__date" id="clock-date"></span>
+      </div>
+    </header>
+
+    <div class="widget widget--search" data-widget="search">
+    <div class="search" id="search-box">
+      <span class="search__icon" data-icon="search"></span>
+      <input id="search" type="text" autocomplete="off" spellcheck="false" />
+      <kbd class="search__kbd">/</kbd>
+      <ul class="search__results" id="search-results" role="listbox" hidden></ul>
+    </div>
+    </div>
+
+    <div class="widget widget--categories" data-widget="categories">
+    <div class="section-head">
+      <h2 class="section-title"><span data-i18n="categories"></span> <span class="count" id="cat-count"></span></h2>
+      <button class="btn btn--ghost btn--sm" id="btn-new-cat"><span data-icon="plus"></span><span data-i18n="newCategory"></span></button>
+    </div>
+    <div class="cat-grid" id="cat-grid"></div>
+    </div>
+  </section>
+
+  <!-- CATEGORY -->
+  <section class="view view--cat" id="view-cat" hidden>
+    <header class="cat-head">
+      <a class="icon-btn" href="#/" id="btn-back" data-i18n-title="back"><span data-icon="back"></span></a>
+      <div class="cat-head__chip" id="cat-chip"></div>
+      <div class="cat-head__text">
+        <h1 class="cat-head__title" id="cat-title"></h1>
+        <span class="cat-head__meta" id="cat-meta"></span>
+      </div>
+      <div class="cat-head__actions">
+        <input class="filter" id="filter" type="search" autocomplete="off" />
+        <button class="btn btn--ghost btn--sm" id="btn-open-all"><span data-icon="external"></span><span data-i18n="openAll"></span></button>
+        <button class="btn btn--primary btn--sm" id="btn-new-link"><span data-icon="plus"></span><span data-i18n="newLink"></span></button>
+        <button class="icon-btn" id="btn-cat-menu" data-i18n-title="moreActions"><span data-icon="dots"></span></button>
+      </div>
+    </header>
+    <div class="link-grid" id="link-grid"></div>
+  </section>
+</main>
+
+<button class="fab-settings icon-btn" id="btn-settings" data-i18n-title="settings"><span data-icon="settings"></span></button>
+
+<!-- LAYOUT EDITOR -->
+<div class="layout-guide layout-guide--v" id="guide-v" hidden></div>
+<div class="layout-guide layout-guide--h" id="guide-h" hidden></div>
+<div class="layout-bar" id="layout-bar" hidden>
+  <span class="layout-bar__hint" data-i18n="layoutBarHint"></span>
+  <button type="button" class="btn btn--ghost btn--sm" id="layout-reset" data-i18n="resetLayout"></button>
+  <button type="button" class="btn btn--ghost btn--sm" id="layout-cancel" data-i18n="cancel"></button>
+  <button type="button" class="btn btn--primary btn--sm" id="layout-done" data-i18n="done"></button>
+</div>
+
+<!-- CATEGORY DIALOG -->
+<dialog class="dialog" id="dlg-cat">
+  <form method="dialog" class="dialog__body" id="form-cat">
+    <h3 class="dialog__title" id="dlg-cat-title"></h3>
+    <label class="field"><span data-i18n="categoryName"></span>
+      <input name="name" maxlength="40" required data-i18n-ph="categoryNamePh" />
+    </label>
+    <div class="field"><span data-i18n="icon"></span><div class="icon-picker" id="icon-picker"></div>
+      <div class="img-pick" id="pick-icon">
+        <span class="img-pick__thumb img-pick__thumb--sq"></span>
+        <span class="img-pick__label" data-i18n="customIcon"></span>
+        <button type="button" class="btn btn--ghost btn--sm" data-act="choose"><span data-icon="upload"></span><span data-i18n="chooseImage"></span></button>
+        <button type="button" class="icon-btn img-pick__remove" data-act="remove" data-i18n-title="removeImage"><span data-icon="x"></span></button>
+        <input type="file" accept="image/*" hidden />
+      </div>
+    </div>
+    <div class="field"><span data-i18n="color"></span><div class="swatches" id="cat-color-picker"></div></div>
+    <div class="field"><span data-i18n="cardBg"></span>
+      <div class="img-pick" id="pick-bg">
+        <span class="img-pick__thumb img-pick__thumb--wide"></span>
+        <button type="button" class="btn btn--ghost btn--sm" data-act="choose"><span data-icon="upload"></span><span data-i18n="chooseImage"></span></button>
+        <button type="button" class="icon-btn img-pick__remove" data-act="remove" data-i18n-title="removeImage"><span data-icon="x"></span></button>
+        <input type="file" accept="image/*" hidden />
+      </div>
+    </div>
+    <div class="dialog__actions">
+      <button type="button" class="btn btn--ghost" data-close data-i18n="cancel"></button>
+      <button type="submit" class="btn btn--primary" id="dlg-cat-submit"></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- LINK DIALOG -->
+<dialog class="dialog" id="dlg-link">
+  <form method="dialog" class="dialog__body" id="form-link" novalidate>
+    <h3 class="dialog__title" id="dlg-link-title"></h3>
+    <label class="field"><span data-i18n="linkUrl"></span>
+      <input name="url" required data-i18n-ph="linkUrlPh" inputmode="url" />
+      <small class="field__error" id="link-error"></small>
+    </label>
+    <label class="field"><span data-i18n="linkName"></span>
+      <input name="name" maxlength="40" data-i18n-ph="linkNamePh" />
+    </label>
+    <label class="check"><input type="checkbox" name="dev" /> <span data-i18n="devAccount"></span></label>
+    <div class="dialog__actions">
+      <button type="button" class="btn btn--ghost" data-close data-i18n="cancel"></button>
+      <button type="submit" class="btn btn--primary" id="dlg-link-submit"></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- CONFIRM DIALOG -->
+<dialog class="dialog dialog--sm" id="dlg-confirm">
+  <form method="dialog" class="dialog__body">
+    <p class="dialog__text" id="confirm-text"></p>
+    <div class="dialog__actions">
+      <button value="no" class="btn btn--ghost" data-i18n="cancel"></button>
+      <button value="yes" class="btn btn--danger" id="confirm-yes" data-i18n="remove"></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ONBOARDING -->
+<dialog class="dialog dialog--onboarding" id="dlg-onboarding">
+  <form method="dialog" class="dialog__body" id="form-onboarding">
+    <p class="eyebrow">Start Tab</p>
+    <h2 class="onboarding__title" data-i18n="obWelcome"></h2>
+    <p class="dialog__text" data-i18n="obIntro"></p>
+    <label class="field"><span data-i18n="obName"></span>
+      <input name="name" maxlength="30" data-i18n-ph="obNamePh" autocomplete="nickname" />
+    </label>
+    <div class="field"><span data-i18n="obLang"></span><div class="segmented" id="ob-lang"></div></div>
+    <div class="field"><span data-i18n="obTheme"></span><div class="segmented" id="ob-theme"></div></div>
+    <div class="dialog__actions">
+      <button type="submit" class="btn btn--primary btn--lg" data-i18n="obStart"></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- SETTINGS (side sheet) -->
+<dialog class="sheet" id="dlg-settings">
+  <div class="sheet__head">
+    <h3 class="dialog__title" data-i18n="settings"></h3>
+    <button class="icon-btn" data-close data-i18n-title="close"><span data-icon="x"></span></button>
+  </div>
+  <div class="sheet__body">
+    <section class="s-group">
+      <h4 data-i18n="sProfile"></h4>
+      <label class="field"><span data-i18n="yourName"></span><input id="set-name" maxlength="30" /></label>
+      <div class="field"><span data-i18n="language"></span><div class="segmented" id="set-lang"></div></div>
+      <label class="switch-row"><span data-i18n="avatarShow"></span><input type="checkbox" class="switch" id="set-avatar-on" /></label>
+      <div class="avatar-opts" id="avatar-opts">
+        <div class="img-pick" id="pick-avatar">
+          <span class="img-pick__thumb img-pick__thumb--round"></span>
+          <button type="button" class="btn btn--ghost btn--sm" data-act="choose"><span data-icon="upload"></span><span data-i18n="avatarChoose"></span></button>
+          <button type="button" class="icon-btn img-pick__remove" data-act="remove" data-i18n-title="removeImage"><span data-icon="x"></span></button>
+          <input type="file" accept="image/*" hidden />
+        </div>
+        <div class="field"><span data-i18n="avatarPos"></span><div class="segmented" id="set-avatar-pos"></div></div>
+      </div>
+    </section>
+    <section class="s-group">
+      <h4 data-i18n="sAppearance"></h4>
+      <div class="field"><span data-i18n="template"></span><div class="segmented" id="set-template"></div></div>
+      <div class="field"><span data-i18n="theme"></span><div class="segmented" id="set-theme"></div></div>
+      <div class="field"><span data-i18n="accent"></span><div class="swatches" id="set-accent"></div></div>
+      <div class="field"><span data-i18n="customColors"></span>
+        <div class="swatches" id="set-custom"></div>
+        <small class="hint" id="custom-hint"></small>
+      </div>
+      <div class="field"><span data-i18n="lightDir"></span>
+        <div class="light-pad" id="light-pad" role="slider" tabindex="0" data-i18n-title="lightDir">
+          <div class="light-pad__card"><span></span><span></span></div>
+          <div class="light-pad__dot"></div>
+        </div>
+        <small class="hint" data-i18n="lightHint"></small>
+      </div>
+      <div class="field"><span data-i18n="greetFont"></span><div class="font-picker" id="set-greet-font"></div>
+        <button type="button" class="reset-btn" id="reset-greet-font" data-i18n="resetFont" hidden></button></div>
+      <div class="field"><span data-i18n="clockFont"></span><div class="font-picker" id="set-clock-font"></div>
+        <button type="button" class="reset-btn" id="reset-clock-font" data-i18n="resetFont" hidden></button></div>
+      <label class="range-row range-row--wide"><span data-i18n="panelOpacity"></span><input type="range" id="set-panel-op" min="30" max="100" step="1" /></label>
+      <label class="switch-row"><span data-i18n="showPreview"></span><input type="checkbox" class="switch" id="set-preview" /></label>
+      <label class="switch-row"><span data-i18n="particles"></span><input type="checkbox" class="switch" id="set-particles" /></label>
+    </section>
+    <section class="s-group">
+      <h4 data-i18n="sWallpaper"></h4>
+      <div class="segmented" id="set-wp-mode"></div>
+      <div class="wp-row" id="wp-file-row" hidden>
+        <button class="btn btn--ghost btn--sm" id="btn-wp-file"><span data-icon="upload"></span><span data-i18n="wpChoose"></span></button>
+        <span class="wp-name" id="wp-name"></span>
+        <input type="file" id="file-wp" accept="image/*,video/mp4,video/webm,video/quicktime" hidden />
+      </div>
+      <div class="wp-row" id="wp-url-row" hidden>
+        <input class="wp-url" id="wp-url" type="url" data-i18n-ph="wpUrlPh" />
+        <button class="btn btn--primary btn--sm" id="btn-wp-url" data-i18n="wpApply"></button>
+      </div>
+      <small class="field__error" id="wp-error"></small>
+      <div id="wp-adjust" hidden>
+        <label class="range-row"><span data-i18n="wpDim"></span><input type="range" id="wp-dim" min="0" max="85" step="1" /></label>
+        <label class="range-row"><span data-i18n="wpBlur"></span><input type="range" id="wp-blur" min="0" max="24" step="1" /></label>
+      </div>
+      <small class="hint" data-i18n="wpHint"></small>
+    </section>
+    <section class="s-group">
+      <h4 data-i18n="sSearch"></h4>
+      <div class="field"><span data-i18n="searchEngine"></span><div class="segmented" id="set-engine"></div></div>
+      <label class="switch-row"><span data-i18n="newTabPref"></span><input type="checkbox" class="switch" id="set-newtab" /></label>
+    </section>
+    <section class="s-group">
+      <h4 data-i18n="sLayout"></h4>
+      <p class="hint" data-i18n="layoutHint"></p>
+      <div class="row-btns">
+        <button type="button" class="btn btn--primary btn--sm" id="btn-edit-layout"><span data-icon="move"></span><span data-i18n="editLayout"></span></button>
+        <button type="button" class="reset-btn" id="btn-reset-layout" data-i18n="resetLayout"></button>
+      </div>
+      <label class="switch-row"><span data-i18n="layoutAll"></span><input type="checkbox" class="switch" id="set-layout-all" /></label>
+    </section>
+    <section class="s-group">
+      <h4 data-i18n="sData"></h4>
+      <div class="row-btns">
+        <button class="btn btn--ghost btn--sm" id="btn-export"><span data-icon="download"></span><span data-i18n="exportData"></span></button>
+        <button class="btn btn--ghost btn--sm" id="btn-import"><span data-icon="upload"></span><span data-i18n="importData"></span></button>
+        <input type="file" id="file-import" accept="application/json,.json" hidden />
+      </div>
+      <button class="btn btn--text-danger btn--sm" id="btn-reset" data-i18n="resetAll"></button>
+    </section>
+    <section class="s-group" id="donate" hidden>
+      <h4 data-i18n="sDonate"></h4>
+      <p class="hint" data-i18n="donateText"></p>
+      <div class="row-btns" id="donate-btns"></div>
+    </section>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/background.js"></script>
+<script src="js/wallpaper.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

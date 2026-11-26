@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Start Tab",
+  "version": "0.4.0",
+  "description": "Sua nova aba organizada em categorias de links.",
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "permissions": [],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
