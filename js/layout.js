@@ -148,17 +148,61 @@ const Layout = (() => {
     });
   }
 
+  /* Smart guides: while dragging, the widget's left edge, center and right edge
+     snap to the same lines of the other widgets (and to the middle of the
+     screen); the same for top, middle and bottom. A line shows what aligned. */
+  const SNAP = 7; // px
+  function snapAxis(mine, targets) {
+    let best = null;
+    for (const t of targets) for (const m of mine) {
+      const d = t.v - m;
+      if (Math.abs(d) <= SNAP && (!best || Math.abs(d) < Math.abs(best.d))) best = { d, t };
+    }
+    return best;
+  }
+  function showGuide(g, vertical, pos, from, to) {
+    g.hidden = false;
+    if (vertical) Object.assign(g.style, { left: pos + 'px', top: from + 'px', bottom: 'auto', height: (to - from) + 'px' });
+    else Object.assign(g.style, { top: pos + 'px', left: from + 'px', right: 'auto', width: (to - from) + 'px' });
+  }
+
   function drag(w, it, start, dx, dy) {
-    const r = w.getBoundingClientRect();
-    const wPct = r.width / innerWidth * 100, hPct = r.height / innerHeight * 100, sy = scrollY / innerHeight * 100;
-    let x = clamp(start.x + dx / innerWidth * 100, 0, Math.max(0, 100 - wPct));
-    let y = Math.max(0, start.y + dy / innerHeight * 100);
-    // snap the widget's center to the middle of the screen
-    const snapV = Math.abs(x + wPct / 2 - 50) < 1.2, snapH = Math.abs(y - sy + hPct / 2 - 50) < 1.6;
-    if (snapV) x = 50 - wPct / 2;
-    if (snapH) y = 50 - hPct / 2 + sy;
-    guideV.hidden = !snapV; guideH.hidden = !snapH;
-    it.x = round(x); it.y = round(y);
+    const r = w.getBoundingClientRect(), W = r.width, H = r.height;
+    // proposed position, in window pixels
+    let left = clamp((start.x + dx / innerWidth * 100) / 100 * innerWidth, 0, Math.max(0, innerWidth - W));
+    let top = Math.max(-scrollY, (start.y + dy / innerHeight * 100) / 100 * innerHeight - scrollY);
+
+    const others = widgets().filter(o => o !== w && !o.hidden && !o.hasAttribute('data-hidden'))
+      .map(o => o.getBoundingClientRect()).filter(o => o.width);
+    const screen = { left: 0, top: 0, right: innerWidth, bottom: innerHeight, width: innerWidth, height: innerHeight };
+    const xs = [{ v: innerWidth / 2, r: screen }], ys = [{ v: innerHeight / 2, r: screen }];
+    others.forEach(o => {
+      xs.push({ v: o.left, r: o }, { v: o.left + o.width / 2, r: o }, { v: o.right, r: o });
+      ys.push({ v: o.top, r: o }, { v: o.top + o.height / 2, r: o }, { v: o.bottom, r: o });
+    });
+
+    const sx = snapAxis([left, left + W / 2, left + W], xs);
+    const sy = snapAxis([top, top + H / 2, top + H], ys);
+    if (sx) left += sx.d;
+    if (sy) top += sy.d;
+
+    // a line through every widget on that line (or across the whole screen for the center)
+    const span = (s, list, vertical, lo, hi) => {
+      const on = list.filter(t => t.r !== screen && Math.abs(t.v - s.t.v) < 1).map(t => t.r);
+      return [Math.min(lo, ...on.map(o => vertical ? o.top : o.left)) - 8,
+              Math.max(hi, ...on.map(o => vertical ? o.bottom : o.right)) + 8];
+    };
+    if (sx) {
+      const [a, b] = sx.t.r === screen ? [0, innerHeight] : span(sx, xs, true, top, top + H);
+      showGuide(guideV, true, sx.t.v, a, b);
+    } else guideV.hidden = true;
+    if (sy) {
+      const [a, b] = sy.t.r === screen ? [0, innerWidth] : span(sy, ys, false, left, left + W);
+      showGuide(guideH, false, sy.t.v, a, b);
+    } else guideH.hidden = true;
+
+    it.x = round(clamp(left / innerWidth * 100, 0, 100));
+    it.y = round(Math.max(0, (top + scrollY) / innerHeight * 100));
   }
 
   /* side handles of search/categories change the width; every other handle scales.

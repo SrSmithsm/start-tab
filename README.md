@@ -55,7 +55,7 @@ Bookmark bars grow until nobody can find anything. Start Tab replaces that with 
 ### Layout editor
 In **Settings → Layout → Edit layout**, every part of the home page becomes a free piece:
 - **The pieces:** photo, greeting, clock and date, search, and categories.
-- **Move:** drag any piece anywhere. It snaps to the center of the screen when it gets close.
+- **Move:** drag any piece anywhere. Guide lines appear when it lines up with the edges or the center of another piece, or with the middle of the screen, and it snaps into place.
 - **Resize:** use the edges and corners.
 - **Fine-tune with the keyboard:**
   - arrow keys move (hold Shift to move faster);

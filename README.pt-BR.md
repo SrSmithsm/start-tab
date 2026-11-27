@@ -55,7 +55,7 @@ Barras de favoritos crescem até ninguém mais achar nada. O Start Tab troca iss
 ### Editor de layout
 Em **Configurações → Layout → Editar layout**, cada parte da página inicial vira uma peça solta:
 - **As peças:** foto, saudação, relógio e data, pesquisa e categorias.
-- **Mover:** arraste qualquer peça para qualquer lugar. Ela "gruda" no centro da tela quando chega perto.
+- **Mover:** arraste qualquer peça para qualquer lugar. Linhas-guia aparecem quando ela se alinha com as bordas ou o centro de outra peça, ou com o meio da tela, e ela "gruda" no lugar.
 - **Redimensionar:** use as bordas e os cantos.
 - **Ajuste fino pelo teclado:**
   - setas movem (Shift move mais rápido);
