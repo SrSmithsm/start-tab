@@ -104,11 +104,17 @@ js/layout.js        layout editor and profile photo
 js/wallpaper.js     wallpaper (image or video, stored in IndexedDB)
 js/background.js    background particles
 js/app.js           screens, routes, search, settings
+icons/              the extension icons (made by tools/make_icons.py)
+_locales/           the extension name and description in each language
+tools/build.py      packs the extension into dist/start-tab-<version>.zip for the stores
+store/              store texts, screenshots and promo image
 ```
 
 Built with plain HTML, CSS and JavaScript: no frameworks, no build step, no dependencies.
 
 ## Privacy
+Full policy: [PRIVACY.md](PRIVACY.md).
+
 - **Your data:** categories, links and preferences stay in your browser's local storage.
 - **Site icons:** come from Google's public favicon service, which only receives the site's domain.
 - **Fonts:** are loaded from Google Fonts.

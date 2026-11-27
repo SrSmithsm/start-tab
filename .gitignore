@@ -8,3 +8,6 @@ data/meus-links-hubv9.json
 .vscode/
 .DS_Store
 Thumbs.db
+
+# build output
+dist/

@@ -104,11 +104,17 @@ js/layout.js        editor de layout e foto de perfil
 js/wallpaper.js     papel de parede (imagem ou vídeo, guardado no IndexedDB)
 js/background.js    partículas do fundo
 js/app.js           telas, rotas, pesquisa, configurações
+icons/              ícones da extensão (gerados por tools/make_icons.py)
+_locales/           nome e descrição da extensão em cada idioma
+tools/build.py      gera o pacote dist/start-tab-<versão>.zip para as lojas
+store/              textos, capturas e imagem promocional das lojas
 ```
 
 Feito com HTML, CSS e JavaScript puro: sem frameworks, sem build e sem dependências.
 
 ## Privacidade
+Política completa: [PRIVACY.md](PRIVACY.md).
+
 - **Seus dados:** categorias, links e preferências ficam no armazenamento local do navegador.
 - **Ícones dos sites:** vêm do serviço público de favicons do Google, que recebe só o domínio do site.
 - **Fontes:** são carregadas do Google Fonts.
