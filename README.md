@@ -1,159 +1,136 @@
 # Start Tab
 
-**Sua nova aba, organizada do seu jeito.**
+<p align="right">🇺🇸 English · <a href="README.pt-BR.md">🇧🇷 Português</a></p>
 
-Start Tab é uma página de nova aba para o navegador onde você cria as suas próprias categorias (Estudos, Trabalho, Lazer, o que fizer sentido) e guarda os links que usa dentro de cada uma. Nada vem pronto: a página começa limpa e vira o que você precisar.
+**Your new tab, organized your way.**
+
+Start Tab is a new-tab page for your browser where you create your own categories (Studies, Work, Fun, whatever makes sense to you) and keep the links you use inside each one. Nothing comes preset: the page starts empty and becomes whatever you need.
 
 <p align="center">
-  <img src="docs/screenshots/vidro-escuro.jpg" width="49%" alt="Estilo Vidro no tema escuro" />
-  <img src="docs/screenshots/vidro-claro.jpg" width="49%" alt="Estilo Vidro no tema claro" />
+  <img src="docs/screenshots/vidro-escuro.jpg" width="49%" alt="Glass style, dark theme" />
+  <img src="docs/screenshots/vidro-claro.jpg" width="49%" alt="Glass style, light theme" />
 </p>
 
-> 💡 **Ideia original de [@SrSmithsm](https://github.com/SrSmithsm).**
-> O projeto nasceu de uma dor pessoal: os favoritos do navegador viravam uma bagunça de links e pastas espalhadas.
-> O código foi escrito com o **[Claude Code](https://claude.com/claude-code)** (Anthropic), seguindo as ideias, a direção e as decisões de design do autor.
+> 💡 **Original idea by [@SrSmithsm](https://github.com/SrSmithsm).**
+> The project came from a personal pain: browser bookmarks kept turning into a mess of links and scattered folders.
+> The code was written with **[Claude Code](https://claude.com/claude-code)** (Anthropic), following the author's ideas, direction and design decisions.
 
 ---
 
-## Por que existe
+## Why it exists
 
-Barras de favoritos crescem até ninguém mais achar nada. O Start Tab troca isso por uma tela calma com as suas categorias. Um clique abre a categoria, outro abre o site. E dá para digitar o nome de um link na pesquisa e ir direto para ele.
+Bookmark bars grow until nobody can find anything. Start Tab replaces that with a calm screen showing your categories. One click opens a category, another opens the site. You can also type a link's name in the search box and jump straight to it.
 
-## Recursos
+## Features
 
-### Organização
-- **Categorias e links seus.** Crie, edite, arraste para reordenar e remova com "Desfazer".
-- **Ícones próprios** (28 ícones desenhados para o projeto), 11 cores e a opção de usar **uma imagem sua** como ícone ou como **fundo do card**.
-- **Ícones dos sites** carregados automaticamente. Quando um site não tem ícone, aparece uma inicial colorida.
-- **Busca que também acha os seus links.** Digite "you", aperte ↓ e Enter abre o YouTube. Enter direto pesquisa na web (Brave, Google, DuckDuckGo ou Bing).
-- **Atalhos de teclado:**
-  - `/` foca a pesquisa;
-  - `1` a `9` abrem as categorias;
-  - `Esc` volta para a tela inicial.
+### Organization
+- **Your own categories and links.** Create, edit, drag to reorder, and delete with "Undo".
+- **Custom icons** (28 icons drawn for the project), 11 colors, and the option to use **your own image** as the icon or as the **card background**.
+- **Site icons** load automatically. When a site has no icon, a colored initial appears instead.
+- **Search that also finds your links.** Type "you", press ↓ and Enter opens YouTube. Pressing Enter right away searches the web (Brave, Google, DuckDuckGo or Bing).
+- **Keyboard shortcuts:**
+  - `/` focuses the search;
+  - `1` to `9` open categories;
+  - `Esc` goes back to the home screen.
 
-### Aparência
-- **4 estilos:**
-  - **Vidro**, inspirado no Liquid Glass;
+### Appearance
+- **4 styles:**
+  - **Glass**, inspired by Liquid Glass;
   - **Minimal**;
-  - **Clássico**, o visual da primeira versão;
-  - **Vibrante**.
-- **3 temas:** Escuro, Claro e Papel (off-white).
-- **Cor de destaque:** 8 cores prontas e até 3 cores personalizadas.
-- **Direção da luz:** um mapa com uma bolinha arrastável define de onde vem a luz. Brilhos, bordas e sombras acompanham.
-- **Fontes:** 6 opções para a saudação e 6 para o relógio e a data, entre elas uma pixelada retrô e uma digital de LED.
-- **Papel de parede:** imagem ou vídeo, por arquivo ou link direto, com controles de escurecer e desfocar.
-- **Foto de perfil:** junto à saudação ou discreta num canto da tela.
-- **Opacidade do painel de configurações** ajustável.
+  - **Classic**, the look of the first version;
+  - **Vibrant**.
+- **3 themes:** Dark, Light and Paper (off-white).
+- **Accent color:** 8 presets and up to 3 custom colors.
+- **Light direction:** a map with a draggable dot sets where the light comes from. Highlights, edges and shadows follow it.
+- **Fonts:** 6 options for the greeting and 6 for the clock and date, including a retro pixel font and a digital LED one.
+- **Wallpaper:** image or video, from a file or a direct link, with dim and blur controls.
+- **Profile photo:** next to the greeting or tucked into a corner of the screen.
+- **Adjustable opacity** for the settings panel.
 
 <p align="center">
-  <img src="docs/screenshots/papel-de-parede.jpg" width="49%" alt="Vidro sobre um papel de parede" />
-  <img src="docs/screenshots/classico.jpg" width="49%" alt="Estilo Clássico" />
+  <img src="docs/screenshots/papel-de-parede.jpg" width="49%" alt="Glass over a wallpaper" />
+  <img src="docs/screenshots/classico.jpg" width="49%" alt="Classic style" />
 </p>
 
-### Editor de layout
-Em **Configurações → Layout → Editar layout**, cada parte da página inicial vira uma peça solta:
-- **As peças:** foto, saudação, relógio e data, pesquisa e categorias.
-- **Mover:** arraste qualquer peça para qualquer lugar. Ela "gruda" no centro da tela quando chega perto.
-- **Redimensionar:** use as bordas e os cantos.
-- **Ajuste fino pelo teclado:**
-  - setas movem (Shift move mais rápido);
-  - `+` e `−` mudam o tamanho;
-  - `[` e `]` mudam a largura.
-- **Esconder:** o ícone de olho esconde o que você não usa.
-- **Por estilo:** cada estilo guarda o seu layout. Se preferir, uma opção usa o mesmo layout em todos os estilos.
+### Layout editor
+In **Settings → Layout → Edit layout**, every part of the home page becomes a free piece:
+- **The pieces:** photo, greeting, clock and date, search, and categories.
+- **Move:** drag any piece anywhere. It snaps to the center of the screen when it gets close.
+- **Resize:** use the edges and corners.
+- **Fine-tune with the keyboard:**
+  - arrow keys move (hold Shift to move faster);
+  - `+` and `−` change the size;
+  - `[` and `]` change the width.
+- **Hide:** the eye icon hides what you don't use.
+- **Per style:** each style keeps its own layout. If you prefer, one option uses the same layout in every style.
 
-<p align="center"><img src="docs/screenshots/editor-layout.jpg" width="70%" alt="Editor de layout" /></p>
+<p align="center"><img src="docs/screenshots/editor-layout.jpg" width="70%" alt="Layout editor" /></p>
 
-### Seus dados
-- **Sem conta:** tudo fica no seu navegador. Não existe cadastro e não existe servidor.
-- **Backup:** exportar e importar um arquivo JSON, que inclui categorias, links, imagens e preferências. O arquivo do papel de parede não entra.
-- **Idiomas:** português e inglês.
+### Your data
+- **No account:** everything stays in your browser. There is no sign-up and no server.
+- **Backup:** export and import a JSON file with your categories, links, images and preferences. The wallpaper file is not included.
+- **Languages:** English and Portuguese.
 
-## Instalação
+## Installation
 
-### Como extensão (recomendado), no Brave, Chrome ou Edge
-1. Baixe o projeto: **Code → Download ZIP** e descompacte, ou faça `git clone`.
-2. Abra `brave://extensions` (ou `chrome://extensions`, ou `edge://extensions`).
-3. Ligue o **Modo do desenvolvedor**.
-4. Clique em **Carregar sem compactação** e escolha a pasta do projeto.
-5. Abra uma aba nova.
+### As an extension (recommended), in Brave, Chrome or Edge
+1. Download the project: **Code → Download ZIP** and unzip it, or use `git clone`.
+2. Open `brave://extensions` (or `chrome://extensions`, or `edge://extensions`).
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and choose the project folder.
+5. Open a new tab.
 
-### Só para testar
-Abra o `index.html` no navegador. Para rodar com um servidor local:
+### Just to try it
+Open `index.html` in your browser. To run it with a local server:
 
 ```bash
 python -m http.server 5173
 ```
 
-Depois acesse `http://localhost:5173`.
+Then go to `http://localhost:5173`.
 
-## Estrutura
+## Project structure
 
 ```
-index.html          a página inteira (início, categoria, diálogos, configurações)
-manifest.json       transforma a pasta numa extensão de nova aba (Manifest V3)
-css/style.css       base: temas, componentes, editor de layout
-css/templates.css   os estilos Vidro, Clássico e Vibrante
-js/i18n.js          todos os textos, em português e inglês
-js/icons.js         ícones, cores das categorias e cores de destaque
-js/store.js         os dados: um objeto só, salvo no navegador, pronto para ganhar sincronização
-js/ui.js            diálogos, menus, avisos, ícones dos sites, arrastar e animações
-js/layout.js        editor de layout e foto de perfil
-js/wallpaper.js     papel de parede (imagem ou vídeo, guardado no IndexedDB)
-js/background.js    partículas do fundo
-js/app.js           telas, rotas, pesquisa, configurações
+index.html          the whole page (home, category, dialogs, settings)
+manifest.json       turns the folder into a new-tab extension (Manifest V3)
+css/style.css       base: themes, components, layout editor
+css/templates.css   the Glass, Classic and Vibrant styles
+js/i18n.js          every text, in Portuguese and English
+js/icons.js         icons, category colors and accent colors
+js/store.js         the data: one object, saved in the browser, ready for sync later
+js/ui.js            dialogs, menus, toasts, site icons, drag and animations
+js/layout.js        layout editor and profile photo
+js/wallpaper.js     wallpaper (image or video, stored in IndexedDB)
+js/background.js    background particles
+js/app.js           screens, routes, search, settings
 ```
 
-Feito com HTML, CSS e JavaScript puro: sem frameworks, sem build e sem dependências.
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step, no dependencies.
 
-## Privacidade
-- **Seus dados:** categorias, links e preferências ficam no armazenamento local do navegador.
-- **Ícones dos sites:** vêm do serviço público de favicons do Google, que recebe só o domínio do site.
-- **Fontes:** são carregadas do Google Fonts.
+## Privacy
+- **Your data:** categories, links and preferences stay in your browser's local storage.
+- **Site icons:** come from Google's public favicon service, which only receives the site's domain.
+- **Fonts:** are loaded from Google Fonts.
 
-## Próximos passos
-- Publicar nas lojas de extensões (Chrome Web Store, Edge e Firefox).
-- Conta opcional com sincronização entre computadores.
-- Importar os favoritos do navegador.
-- Migrar para TypeScript com Vite.
+## Roadmap
+- Publish on the extension stores (Chrome Web Store, Edge and Firefox).
+- Optional account with sync across computers.
+- Import browser bookmarks.
+- Move to TypeScript with Vite.
 
-## Apoie o projeto
-O Start Tab é gratuito. Se ele te ajuda, considere apoiar: as opções de doação (Pix e Ko-fi) aparecem aqui e nas configurações do app em breve.
+## Support the project
+Start Tab is free. If it helps you, consider supporting it: donation options (Ko-fi and Pix) will appear here and in the app's settings soon.
 
-## Licença
-© 2026 SrSmithsm. Distribuído sob a **[PolyForm Noncommercial 1.0.0](LICENSE.md)**.
+## License
+© 2026 SrSmithsm. Released under the **[PolyForm Noncommercial 1.0.0](LICENSE.md)** license.
 
-- ✅ **Pode:** usar, estudar, modificar e compartilhar para fins **pessoais, de estudo, pesquisa ou hobby**, e em escolas, ONGs e órgãos públicos.
-- ❌ **Não pode:** usar para **fins comerciais**, como vender o Start Tab, cobrar por uma versão modificada ou usá-lo dentro de um produto pago.
-- 📌 **Ao compartilhar** o código ou uma versão modificada, mantenha o aviso de copyright e a licença.
+- ✅ **You may:** use, study, modify and share it for **personal, study, research or hobby** purposes, and in schools, nonprofits and public institutions.
+- ❌ **You may not:** use it for **commercial purposes**, such as selling Start Tab, charging for a modified version or using it inside a paid product.
+- 📌 **When sharing** the code or a modified version, keep the copyright notice and the license.
 
-Quer usar comercialmente? Fale com o autor pelo [GitHub](https://github.com/SrSmithsm).
+Want to use it commercially? Contact the author on [GitHub](https://github.com/SrSmithsm).
 
 ---
 
-<sub>Ideia, conceito e direção: <a href="https://github.com/SrSmithsm">@SrSmithsm</a> · Desenvolvido com <a href="https://claude.com/claude-code">Claude Code</a></sub>
-
----
-
-## English
-
-**Start Tab** is a browser new-tab page where you build your own categories and keep your links inside them. It starts empty and becomes whatever you need.
-
-**What it includes:**
-- four styles: Glass (inspired by Liquid Glass), Minimal, Classic and Vibrant;
-- light, dark and paper themes;
-- a draggable light direction;
-- font choices for the greeting and the clock;
-- image and video wallpapers;
-- a profile photo;
-- a free-form layout editor;
-- backups as JSON files;
-- Portuguese and English.
-
-Everything stays in your browser. There is no account and no server.
-
-**Install:** load the folder as an unpacked extension (`brave://extensions` → Developer mode → Load unpacked).
-
-Original idea and direction by [@SrSmithsm](https://github.com/SrSmithsm). Code written with [Claude Code](https://claude.com/claude-code).
-
-© 2026 SrSmithsm. Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): free for personal, study, research and hobby use, and for nonprofit, educational and public organizations. Commercial use is not allowed without the author's permission.
+<sub>Idea, concept and direction: <a href="https://github.com/SrSmithsm">@SrSmithsm</a> · Built with <a href="https://claude.com/claude-code">Claude Code</a></sub>
