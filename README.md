@@ -120,9 +120,14 @@ Feito com HTML, CSS e JavaScript puro: sem frameworks, sem build e sem dependên
 ## Apoie o projeto
 O Start Tab é gratuito. Se ele te ajuda, considere apoiar: as opções de doação (Pix e Ko-fi) aparecem aqui e nas configurações do app em breve.
 
-## Direitos
-© 2026 SrSmithsm. **Todos os direitos reservados.**
-O código está público para consulta, mas não tem licença de uso: copiar, modificar, redistribuir ou publicar versões derivadas não é permitido sem autorização do autor. Para usar o Start Tab, instale a extensão normalmente.
+## Licença
+© 2026 SrSmithsm. Distribuído sob a **[PolyForm Noncommercial 1.0.0](LICENSE.md)**.
+
+- ✅ **Pode:** usar, estudar, modificar e compartilhar para fins **pessoais, de estudo, pesquisa ou hobby**, e em escolas, ONGs e órgãos públicos.
+- ❌ **Não pode:** usar para **fins comerciais**, como vender o Start Tab, cobrar por uma versão modificada ou usá-lo dentro de um produto pago.
+- 📌 **Ao compartilhar** o código ou uma versão modificada, mantenha o aviso de copyright e a licença.
+
+Quer usar comercialmente? Fale com o autor pelo [GitHub](https://github.com/SrSmithsm).
 
 ---
 
@@ -151,4 +156,4 @@ Everything stays in your browser. There is no account and no server.
 
 Original idea and direction by [@SrSmithsm](https://github.com/SrSmithsm). Code written with [Claude Code](https://claude.com/claude-code).
 
-© 2026 SrSmithsm. All rights reserved. The source is public to read, but it is not licensed for copying, modification or redistribution.
+© 2026 SrSmithsm. Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): free for personal, study, research and hobby use, and for nonprofit, educational and public organizations. Commercial use is not allowed without the author's permission.
