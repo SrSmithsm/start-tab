@@ -120,6 +120,10 @@ Feito com HTML, CSS e JavaScript puro: sem frameworks, sem build e sem dependên
 ## Apoie o projeto
 O Start Tab é gratuito. Se ele te ajuda, considere apoiar: as opções de doação (Pix e Ko-fi) aparecem aqui e nas configurações do app em breve.
 
+## Direitos
+© 2026 SrSmithsm. **Todos os direitos reservados.**
+O código está público para consulta, mas não tem licença de uso: copiar, modificar, redistribuir ou publicar versões derivadas não é permitido sem autorização do autor. Para usar o Start Tab, instale a extensão normalmente.
+
 ---
 
 <sub>Ideia, conceito e direção: <a href="https://github.com/SrSmithsm">@SrSmithsm</a> · Desenvolvido com <a href="https://claude.com/claude-code">Claude Code</a></sub>
@@ -146,3 +150,5 @@ Everything stays in your browser. There is no account and no server.
 **Install:** load the folder as an unpacked extension (`brave://extensions` → Developer mode → Load unpacked).
 
 Original idea and direction by [@SrSmithsm](https://github.com/SrSmithsm). Code written with [Claude Code](https://claude.com/claude-code).
+
+© 2026 SrSmithsm. All rights reserved. The source is public to read, but it is not licensed for copying, modification or redistribution.
