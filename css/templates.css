@@ -73,6 +73,8 @@
   backdrop-filter: blur(28px) saturate(180%);
   border-color: var(--glass-border);
 }
+/* inside the blurred search the list cannot blur the cards behind it, so it is nearly solid */
+[data-template="glass"] .search__results { background: oklch(from var(--glass-solid) l c h / 0.97); }
 /* the bright rim: strongest at the top-left, softer at the bottom-right */
 [data-template="glass"] :is(.search, .cat-card, .link-card:not(.link-card--add))::before {
   content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1px; pointer-events: none;
