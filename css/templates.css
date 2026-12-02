@@ -28,7 +28,7 @@
 [data-template="glass"][data-theme="dark"] {
   --cloud-a: 0.32;
   --glass-fill: linear-gradient(160deg, oklch(1 0 0 / 0.085), oklch(1 0 0 / 0.025));
-  --glass-fill-hover: linear-gradient(160deg, oklch(1 0 0 / 0.12), oklch(1 0 0 / 0.04));
+  --glass-lift: linear-gradient(160deg, oklch(1 0 0 / 0.04), oklch(1 0 0 / 0.016));
   --glass-solid: oklch(0.21 0.008 70 / 0.82);
   --glass-border: oklch(1 0 0 / 0.09);
   --glass-rim-a: 0.8; --glass-rim-b: 0.22;
@@ -39,7 +39,7 @@
 [data-template="glass"][data-theme="light"] {
   --cloud-a: 0.38;
   --glass-fill: linear-gradient(160deg, oklch(1 0 0 / 0.72), oklch(1 0 0 / 0.42));
-  --glass-fill-hover: linear-gradient(160deg, oklch(1 0 0 / 0.85), oklch(1 0 0 / 0.55));
+  --glass-lift: linear-gradient(160deg, oklch(1 0 0 / 0.46), oklch(1 0 0 / 0.22));
   --glass-solid: oklch(0.99 0.003 255 / 0.85);
   --glass-border: oklch(0.3 0.03 260 / 0.08);
   --glass-rim-a: 1; --glass-rim-b: 0.6;
@@ -50,7 +50,7 @@
 [data-template="glass"][data-theme="paper"] {
   --cloud-a: 0.34;
   --glass-fill: linear-gradient(160deg, oklch(0.995 0.012 85 / 0.7), oklch(0.98 0.015 85 / 0.38));
-  --glass-fill-hover: linear-gradient(160deg, oklch(0.995 0.012 85 / 0.84), oklch(0.98 0.015 85 / 0.52));
+  --glass-lift: linear-gradient(160deg, oklch(0.995 0.012 85 / 0.46), oklch(0.98 0.015 85 / 0.22));
   --glass-solid: oklch(0.98 0.012 85 / 0.86);
   --glass-border: oklch(0.38 0.04 60 / 0.1);
   --glass-rim-a: 0.95; --glass-rim-b: 0.55;
@@ -92,16 +92,24 @@
 }
 [data-template="glass"] .search { border-radius: 20px; }
 [data-template="glass"] .link-card { border-radius: 16px; }
-[data-template="glass"] :is(.cat-card, .link-card:not(.link-card--add), .search):hover {
-  background: var(--glass-fill-hover);
-  box-shadow: var(--glass-volume), var(--glass-shadow-hover);
+/* hover: the extra light and the bigger shadow live in a layer that only changes
+   opacity. Changing the background or the shadow itself would jump or repaint
+   the blurred glass on every frame. */
+[data-template="glass"] :is(.search, .cat-card, .link-card:not(.link-card--add))::after {
+  content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: var(--glass-lift); box-shadow: var(--glass-shadow-hover);
+  opacity: 0; transition: opacity 280ms var(--ease); will-change: opacity;
 }
-[data-template="glass"] .cat-card:hover {
+[data-template="glass"] .cat-card::after {
   background:
-    radial-gradient(80% 60% at calc(var(--lx) * 1%) calc(var(--ly) * 1%), oklch(1 0 0 / calc(var(--sheen) * 1.8)), transparent 70%),
-    radial-gradient(120% 100% at calc(var(--lx) * 1%) calc(var(--ly) * 1%), oklch(0.75 calc(var(--c) * 1.3) var(--h) / 0.2), transparent 60%),
-    var(--glass-fill-hover);
+    radial-gradient(120% 100% at calc(var(--lx) * 1%) calc(var(--ly) * 1%), oklch(0.75 calc(var(--c) * 1.3) var(--h) / 0.08), transparent 60%),
+    var(--glass-lift);
 }
+[data-template="glass"] :is(.search, .cat-card, .link-card:not(.link-card--add)):hover::after { opacity: 1; }
+[data-template="glass"] :is(.search, .cat-card, .link-card:not(.link-card--add)):hover { box-shadow: var(--glass-volume), var(--glass-shadow); }
+/* the shadow layer needs to pass the edge; only cards with an image clip it */
+[data-template="glass"] .cat-card:not(.has-bg) { overflow: visible; }
+[data-template="glass"] .cat-card.has-bg:hover { box-shadow: var(--glass-volume), var(--glass-shadow-hover); }
 [data-template="glass"] :is(.cat-card, .link-card):active { box-shadow: inset 0 2px 6px oklch(0 0 0 / 0.25), var(--glass-shadow); }
 [data-template="glass"] .search:focus-within {
   box-shadow: var(--glass-volume), 0 0 0 4px color-mix(in oklch, var(--accent) 16%, transparent), var(--glass-shadow);
