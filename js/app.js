@@ -680,6 +680,10 @@ for (const grid of [$('#cat-grid'), $('#link-grid')]) {
   grid.addEventListener('pointermove', keep);
 }
 
+/* size of a real screen pixel, for the glass lift; a zoom change also fires resize */
+const setDpr = () => document.documentElement.style.setProperty('--dpr', devicePixelRatio);
+setDpr(); addEventListener('resize', setDpr);
+
 setLang(S().profile.lang);
 applyI18n();
 applyTheme();

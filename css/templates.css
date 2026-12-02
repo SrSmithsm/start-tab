@@ -107,9 +107,15 @@
 }
 [data-template="glass"] :is(.search, .cat-card, .link-card:not(.link-card--add)):hover::after { opacity: 1; }
 [data-template="glass"] :is(.search, .cat-card, .link-card:not(.link-card--add)):hover { box-shadow: var(--glass-volume), var(--glass-shadow); }
-/* glass stays in place: its rim is 1px, and moving it through half pixels makes it blink */
-[data-template="glass"] .cat-card { --lift: 0px !important; }
-[data-template="glass"] .link-card:hover { transform: none; }
+/* the lift goes through whole screen pixels only: the rim is 1px, and at half a pixel
+   it would split into two weaker lines and blink */
+@property --lift { syntax: '<length>'; inherits: true; initial-value: 0px; }
+[data-template="glass"] :is(.cat-card, .link-card:not(.link-card--add)) {
+  transform: translateY(round(var(--lift), calc(1px / var(--dpr, 1))));
+  transition: --lift 180ms cubic-bezier(.3, .6, .4, 1), border-color var(--fast), box-shadow var(--fast) var(--ease);
+}
+[data-template="glass"] .link-card:not(.link-card--add):hover { --lift: -2px; }
+[data-template="glass"] .link-card:not(.link-card--add):is(.is-edge, :active) { --lift: 0px; }
 /* the shadow layer needs to pass the edge; only cards with an image clip it */
 [data-template="glass"] .cat-card:not(.has-bg) { overflow: visible; }
 [data-template="glass"] .cat-card.has-bg:hover { box-shadow: var(--glass-volume), var(--glass-shadow-hover); }
