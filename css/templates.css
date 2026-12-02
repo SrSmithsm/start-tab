@@ -98,7 +98,7 @@
 [data-template="glass"] :is(.search, .cat-card, .link-card:not(.link-card--add))::after {
   content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none;
   background: var(--glass-lift); box-shadow: var(--glass-shadow-hover);
-  opacity: 0; transition: opacity 280ms var(--ease); will-change: opacity;
+  opacity: 0; transition: opacity 180ms var(--ease); will-change: opacity;
 }
 [data-template="glass"] .cat-card::after {
   background:
@@ -107,6 +107,9 @@
 }
 [data-template="glass"] :is(.search, .cat-card, .link-card:not(.link-card--add)):hover::after { opacity: 1; }
 [data-template="glass"] :is(.search, .cat-card, .link-card:not(.link-card--add)):hover { box-shadow: var(--glass-volume), var(--glass-shadow); }
+/* glass stays in place: its rim is 1px, and moving it through half pixels makes it blink */
+[data-template="glass"] .cat-card { --lift: 0px !important; }
+[data-template="glass"] .link-card:hover { transform: none; }
 /* the shadow layer needs to pass the edge; only cards with an image clip it */
 [data-template="glass"] .cat-card:not(.has-bg) { overflow: visible; }
 [data-template="glass"] .cat-card.has-bg:hover { box-shadow: var(--glass-volume), var(--glass-shadow-hover); }
