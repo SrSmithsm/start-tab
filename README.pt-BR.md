@@ -46,6 +46,7 @@ Barras de favoritos crescem até ninguém mais achar nada. O Start Tab troca iss
 - **Papel de parede:** imagem ou vídeo, por arquivo ou link direto, com controles de escurecer e desfocar.
 - **Foto de perfil:** junto à saudação ou discreta num canto da tela.
 - **Opacidade do painel de configurações** ajustável.
+- **Modo natalino** (1º de dezembro a 6 de janeiro): neve que acumula na página, uma pá para limpar e música de sinos.
 
 <p align="center">
   <img src="docs/screenshots/papel-de-parede.jpg" width="49%" alt="Vidro sobre um papel de parede" />
@@ -103,6 +104,7 @@ js/ui.js            diálogos, menus, avisos, ícones dos sites, arrastar e anim
 js/layout.js        editor de layout e foto de perfil
 js/wallpaper.js     papel de parede (imagem ou vídeo, guardado no IndexedDB)
 js/background.js    partículas do fundo
+js/christmas.js     modo natalino / Christmas mode
 js/app.js           telas, rotas, pesquisa, configurações
 icons/              ícones da extensão (gerados por tools/make_icons.py)
 _locales/           nome e descrição da extensão em cada idioma

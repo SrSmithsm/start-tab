@@ -46,6 +46,7 @@ Bookmark bars grow until nobody can find anything. Start Tab replaces that with 
 - **Wallpaper:** image or video, from a file or a direct link, with dim and blur controls.
 - **Profile photo:** next to the greeting or tucked into a corner of the screen.
 - **Adjustable opacity** for the settings panel.
+- **Christmas mode** (December 1 to January 6): snow that piles up on the page, a shovel to clear it and a bell tune.
 
 <p align="center">
   <img src="docs/screenshots/papel-de-parede.jpg" width="49%" alt="Glass over a wallpaper" />
@@ -103,6 +104,7 @@ js/ui.js            dialogs, menus, toasts, site icons, drag and animations
 js/layout.js        layout editor and profile photo
 js/wallpaper.js     wallpaper (image or video, stored in IndexedDB)
 js/background.js    background particles
+js/christmas.js     modo natalino / Christmas mode
 js/app.js           screens, routes, search, settings
 icons/              the extension icons (made by tools/make_icons.py)
 _locales/           the extension name and description in each language

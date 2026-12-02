@@ -24,7 +24,8 @@ function defaultState() {
       light: { x: 15, y: 0 }, greetFont: 'auto', clockFont: 'auto',
       wallpaper: { mode: 'none', kind: 'image', url: '', name: '', dim: 30, blur: 0 },
       avatar: { on: false, pos: 'greeting' }, panelOpacity: 92,
-      layout: { mode: 'flow', items: {} }, layouts: {}, layoutAll: false, customColors: [], particles: true, engine: 'brave', newTab: false },
+      layout: { mode: 'flow', items: {} }, layouts: {}, layoutAll: false, customColors: [], particles: true, engine: 'brave', newTab: false,
+      xmas: { on: false, played: false, seen: 0, vol: 40 } },
     categories: [], // { id, name, icon, color, links: [{ id, name, url, dev }] }
   };
 }
@@ -34,7 +35,7 @@ function sanitize(raw) {
   const s = defaultState();
   if (!raw || typeof raw !== 'object') return s;
   Object.assign(s.profile, pick(raw.profile, ['name', 'lang', 'onboarded']));
-  Object.assign(s.prefs, pick(raw.prefs, ['template', 'theme', 'accent', 'preview', 'light', 'greetFont', 'clockFont', 'wallpaper', 'avatar', 'panelOpacity', 'layout', 'layouts', 'layoutAll', 'customColors', 'particles', 'engine', 'newTab']));
+  Object.assign(s.prefs, pick(raw.prefs, ['template', 'theme', 'accent', 'preview', 'light', 'greetFont', 'clockFont', 'wallpaper', 'avatar', 'panelOpacity', 'layout', 'layouts', 'layoutAll', 'customColors', 'particles', 'engine', 'newTab', 'xmas']));
   if (!TEMPLATES.includes(s.prefs.template)) s.prefs.template = 'glass';
   const num = (v, d, lo, hi) => (typeof v === 'number' && isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d);
   const l = s.prefs.light || {}; s.prefs.light = { x: num(l.x, 15, 0, 100), y: num(l.y, 0, 0, 100) };
@@ -48,6 +49,8 @@ function sanitize(raw) {
   };
   const av = s.prefs.avatar || {};
   s.prefs.avatar = { on: !!av.on, img: validImg(av.img, 120000), pos: ['greeting', 'tl', 'tr', 'bl', 'br'].includes(av.pos) ? av.pos : 'greeting' };
+  const xm = s.prefs.xmas || {};
+  s.prefs.xmas = { on: !!xm.on, played: !!xm.played, seen: num(xm.seen, 0, 0, 9999), vol: num(xm.vol, 40, 0, 100) };
   s.prefs.panelOpacity = num(s.prefs.panelOpacity, 92, 30, 100);
   const cleanLayout = lay => {
     lay = lay || {}; const items = {};

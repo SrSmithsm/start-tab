@@ -415,6 +415,30 @@ dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(4px); anim
   .card-more { opacity: 1; }
 }
 
+/* ── Christmas mode, "new" marks ── */
+.xmas-snow, .xmas-avalanche { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.xmas-snow { z-index: 4; }
+.xmas-avalanche { z-index: 4000; }
+.xmas-zone { position: fixed; inset: 0; z-index: 6; cursor: none; touch-action: none; }
+.xmas-cursor { position: fixed; left: -8px; top: -56px; z-index: 8; width: 64px; height: 64px; pointer-events: none; transform-origin: 8px 56px; filter: drop-shadow(0 3px 5px rgb(0 0 0 / .4)); }
+.xmas-dock { position: fixed; left: 20px; bottom: 20px; z-index: 7; display: flex; align-items: center; gap: 8px; }
+html[data-avatar-pos="bl"] .xmas-dock { left: 70px; }
+.xmas-dock .icon-btn { flex: none; width: 40px; height: 40px; border-radius: 12px; box-shadow: var(--shadow-card); background: var(--surface); }
+.xmas-rack { position: relative; }
+.xmas-rack__shovel svg { width: 30px; height: 30px; display: block; transition: transform var(--med) var(--ease); }
+.xmas-rack:hover .xmas-rack__shovel svg { transform: translateY(-2px) rotate(-8deg); }
+.xmas-rack__hook { position: absolute; inset: 7px; border: 1.5px dashed var(--accent); border-radius: 8px; opacity: 0; }
+.xmas-rack[aria-pressed="true"] .xmas-rack__shovel { opacity: .22; }
+.xmas-rack[aria-pressed="true"] .xmas-rack__hook { opacity: 1; }
+.xmas-vol { width: 0; min-width: 0; margin: 0; opacity: 0; accent-color: var(--accent); transition: width var(--med) var(--ease), opacity var(--med); }
+.xmas-dock:hover .xmas-vol, .xmas-vol:focus-visible { width: 92px; opacity: 1; }
+@media (hover: none) { .xmas-vol { width: 92px; opacity: 1; } }
+html[data-editing="on"] :is(.xmas-snow, .xmas-dock, .xmas-zone, .xmas-cursor) { display: none; }
+.tag-new { margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: var(--accent); color: var(--on-accent); letter-spacing: .06em; }
+.has-news::after { content: ''; position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 2px var(--bg), 0 0 0 0 rgb(229 72 77 / .6); animation: news 2s infinite; }
+@keyframes news { 70%, 100% { box-shadow: 0 0 0 2px var(--bg), 0 0 0 9px rgb(229 72 77 / 0); } }
+.xmas-dock[hidden], .xmas-zone[hidden], .xmas-cursor[hidden], .xmas-snow[hidden], .tag-new[hidden] { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }

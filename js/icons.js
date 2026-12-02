@@ -52,6 +52,8 @@ const UI_ICONS = {
   lock:     '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   heart:    ICONS.heart,
   move:     '<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',
+  sound:    '<path d="M4 10v4h3.500l4.500 4V6l-4.500 4z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',
+  mute:     '<path d="M4 10v4h3.500l4.500 4V6l-4.500 4z"/><path d="M16 9.500l5 5M21 9.500l-5 5"/>',
   eye:      '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
 };
 

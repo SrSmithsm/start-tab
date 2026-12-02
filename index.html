@@ -165,6 +165,11 @@
     <button class="icon-btn" data-close data-i18n-title="close"><span data-icon="x"></span></button>
   </div>
   <div class="sheet__body">
+    <section class="s-group s-group--xmas" id="s-xmas" hidden>
+      <h4><span data-i18n="sXmas"></span> <span class="tag-new" id="xmas-new" data-i18n="tagNew" hidden></span></h4>
+      <label class="switch-row"><span data-i18n="xmasMode"></span><input type="checkbox" class="switch" id="set-xmas" /></label>
+      <p class="hint" data-i18n="xmasHint"></p>
+    </section>
     <section class="s-group">
       <h4 data-i18n="sProfile"></h4>
       <label class="field"><span data-i18n="yourName"></span><input id="set-name" maxlength="30" /></label>
@@ -246,6 +251,11 @@
       </div>
       <button class="btn btn--text-danger btn--sm" id="btn-reset" data-i18n="resetAll"></button>
     </section>
+    <section class="s-group">
+      <h4 data-i18n="sFeedback"></h4>
+      <p class="hint" data-i18n="feedbackText"></p>
+      <div class="row-btns"><a class="btn btn--ghost btn--sm" id="btn-feedback" target="_blank" rel="noopener noreferrer"><span data-icon="chat"></span><span data-i18n="feedbackBtn"></span></a></div>
+    </section>
     <section class="s-group" id="donate" hidden>
       <h4 data-i18n="sDonate"></h4>
       <p class="hint" data-i18n="donateText"></p>
@@ -263,6 +273,7 @@
 <script src="js/layout.js"></script>
 <script src="js/background.js"></script>
 <script src="js/wallpaper.js"></script>
+<script src="js/christmas.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -31,6 +31,7 @@ function applyTheme() {
   root.style.setProperty('--panel-a', S().prefs.panelOpacity + '%');
   Wallpaper.apply(S().prefs.wallpaper);
   Background.refresh();
+  Christmas.apply();
 }
 
 /* ════════ LIGHT DIRECTION ════════ */
@@ -453,6 +454,7 @@ function renderSettings() {
   $('#reset-greet-font').hidden = p.greetFont === 'auto';
   $('#reset-clock-font').hidden = p.clockFont === 'auto';
   renderWallpaperSettings();
+  $('#set-xmas').checked = p.xmas.on;
   $('#set-particles').checked = p.particles;
   $('#set-preview').checked = p.preview;
   $('#set-newtab').checked = p.newTab;
@@ -520,6 +522,13 @@ $('#set-layout-all').addEventListener('change', e => {
   Layout.set(mine);
   Store.save();
 });
+
+/* ── Christmas mode ── */
+$('#set-xmas').addEventListener('change', e => { if (e.target.checked) closeDialog($('#dlg-settings')); Christmas.toggle(e.target.checked); });
+new MutationObserver(() => { if ($('#dlg-settings').open) Christmas.markSeen(); }).observe($('#dlg-settings'), { attributeFilter: ['open'] });
+
+/* ── feedback ── */
+$('#btn-feedback').href = 'https://github.com/SrSmithsm/start-tab/issues/new';
 
 /* ── donations: fill in to show the "Support the project" section ── */
 const DONATE = {
