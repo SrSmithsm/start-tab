@@ -210,6 +210,7 @@ kbd {
   box-shadow: var(--bevel), var(--edge-hover), var(--shadow-hover);
   transition-duration: 200ms;
 }
+html .cat-card.is-edge { --lift: 0px; } /* see the edge note in app.js */
 .cat-card:active { --lift: 0px; box-shadow: var(--bevel-pressed), var(--edge-rest), var(--shadow-card); transition-duration: 80ms; }
 .cat-card .chip { z-index: 1; margin-bottom: 14px; }
 .cat-card:hover .chip { transform: translateY(-1px) scale(1.04); }
@@ -273,6 +274,7 @@ kbd {
   user-select: none;
 }
 .link-card:hover { transform: translateY(-2px); border-color: var(--line-strong); box-shadow: var(--bevel), var(--edge-hover), var(--shadow-hover); }
+.link-card.is-edge:hover { transform: none; }
 .link-card:active { transform: none; box-shadow: var(--bevel-pressed); transition-duration: 80ms; }
 .link-card--add:hover, .link-card--add:active { box-shadow: none; }
 .link-card__text { display: flex; flex-direction: column; min-width: 0; }

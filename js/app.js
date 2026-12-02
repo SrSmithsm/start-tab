@@ -667,6 +667,19 @@ Store.onChange(() => { applyTheme(); render(); if ($('#dlg-settings').open) rend
 makeSortable($('#cat-grid'), '.cat-card', ids => Store.reorderCats(ids));
 makeSortable($('#link-grid'), '.link-card[data-id]', ids => Store.reorderLinks(currentRoute().id, ids));
 
+/* A lifted card moves up, so a pointer resting on its bottom edge would fall off it and
+   the hover would switch on and off forever. Near that edge the card stays down. */
+for (const grid of [$('#cat-grid'), $('#link-grid')]) {
+  const keep = e => {
+    const card = e.target.closest('.cat-card, .link-card');
+    if (!card) return;
+    const restBottom = card.getBoundingClientRect().bottom - new DOMMatrix(getComputedStyle(card).transform).m42;
+    card.classList.toggle('is-edge', e.clientY > restBottom - 8);
+  };
+  grid.addEventListener('pointerover', keep);
+  grid.addEventListener('pointermove', keep);
+}
+
 setLang(S().profile.lang);
 applyI18n();
 applyTheme();

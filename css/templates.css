@@ -161,7 +161,8 @@
   background-blend-mode: soft-light, normal;
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
 }
-[data-template="vibrant"] .cat-card:hover { --lift: -5px; box-shadow: var(--bevel), var(--edge-hover), var(--shadow-hover), 0 18px 40px -22px oklch(0.6 calc(var(--c) * 1.5) var(--h) / 0.55); }
+[data-template="vibrant"] .cat-card:not(.is-edge):hover { --lift: -5px; }
+[data-template="vibrant"] .cat-card:hover { box-shadow: var(--bevel), var(--edge-hover), var(--shadow-hover), 0 18px 40px -22px oklch(0.6 calc(var(--c) * 1.5) var(--h) / 0.55); }
 [data-template="vibrant"] .cat-card::after {
   content: ''; position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
   background: radial-gradient(280px circle at var(--mx, 30%) var(--my, 0%), oklch(0.78 calc(var(--c) * 1.6 + 0.01) var(--h) / var(--spot-a)), transparent 65%);
