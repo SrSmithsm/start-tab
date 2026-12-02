@@ -77,7 +77,7 @@ In **Settings → Layout → Edit layout**, every part of the home page becomes 
 1. Download the project: **Code → Download ZIP** and unzip it, or use `git clone`.
 2. Open `brave://extensions` (or `chrome://extensions`, or `edge://extensions`).
 3. Turn on **Developer mode**.
-4. Click **Load unpacked** and choose the project folder.
+4. Click **Load unpacked** and choose the folder that has `manifest.json` **directly inside it**. Windows often extracts to `start-tab-main\start-tab-main`: choose the inner folder, or you'll see "Manifest file is missing or unreadable".
 5. Open a new tab.
 
 ### Just to try it
@@ -126,7 +126,7 @@ Full policy: [PRIVACY.md](PRIVACY.md).
 - Move to TypeScript with Vite.
 
 ## Support the project
-Start Tab is free. If it helps you, consider supporting it: donation options (Ko-fi and Pix) will appear here and in the app's settings soon.
+Start Tab is free. If it helps you, consider supporting it: **[☕ ko-fi.com/srsmithsm](https://ko-fi.com/srsmithsm)**. The link is also in the app's settings.
 
 ## License
 © 2026 SrSmithsm. Released under the **[PolyForm Noncommercial 1.0.0](LICENSE.md)** license.

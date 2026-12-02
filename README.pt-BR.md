@@ -77,7 +77,7 @@ Em **Configurações → Layout → Editar layout**, cada parte da página inici
 1. Baixe o projeto: **Code → Download ZIP** e descompacte, ou faça `git clone`.
 2. Abra `brave://extensions` (ou `chrome://extensions`, ou `edge://extensions`).
 3. Ligue o **Modo do desenvolvedor**.
-4. Clique em **Carregar sem compactação** e escolha a pasta do projeto.
+4. Clique em **Carregar sem compactação** e escolha a pasta que tem o `manifest.json` **logo dentro dela**. O Windows costuma extrair em `start-tab-main\start-tab-main`: escolha a pasta de dentro, senão aparece "O arquivo de manifesto está faltando ou não pode ser lido".
 5. Abra uma aba nova.
 
 ### Só para testar
@@ -126,7 +126,7 @@ Política completa: [PRIVACY.md](PRIVACY.md).
 - Migrar para TypeScript com Vite.
 
 ## Apoie o projeto
-O Start Tab é gratuito. Se ele te ajuda, considere apoiar: as opções de doação (Pix e Ko-fi) aparecem aqui e nas configurações do app em breve.
+O Start Tab é gratuito. Se ele te ajuda, considere apoiar: **[☕ ko-fi.com/srsmithsm](https://ko-fi.com/srsmithsm)**. O link também fica nas configurações do app.
 
 ## Licença
 © 2026 SrSmithsm. Distribuído sob a **[PolyForm Noncommercial 1.0.0](LICENSE.md)**.

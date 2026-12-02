@@ -524,7 +524,7 @@ $('#set-layout-all').addEventListener('change', e => {
 /* ── donations: fill in to show the "Support the project" section ── */
 const DONATE = {
   pix: '',        // chave Pix (prefira uma chave aleatória)
-  kofi: '',       // https://ko-fi.com/<user>
+  kofi: 'https://ko-fi.com/srsmithsm',       // https://ko-fi.com/<user>
   sponsors: '',   // https://github.com/sponsors/<user>
   livepix: '',    // https://livepix.gg/<user>
 };
