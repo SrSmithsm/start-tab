@@ -435,7 +435,7 @@ html[data-avatar-pos="bl"] .xmas-dock { left: 70px; }
 @media (hover: none) { .xmas-vol { width: 92px; opacity: 1; } }
 html[data-editing="on"] :is(.xmas-snow, .xmas-dock, .xmas-zone, .xmas-cursor) { display: none; }
 .tag-new { margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: var(--accent); color: var(--on-accent); letter-spacing: .06em; }
-.has-news::after { content: ''; position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg), 0 0 0 2px color-mix(in oklab, var(--accent) 60%, transparent); animation: news 2s infinite; }
+.has-news::after { content: ''; position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg), 0 0 0 2px color-mix(in oklab, var(--accent) 60%, transparent); animation: news 2s 3; }
 @keyframes news { 70%, 100% { box-shadow: 0 0 0 2px var(--bg), 0 0 0 9px transparent; } }
 .xmas-dock[hidden], .xmas-zone[hidden], .xmas-cursor[hidden], .xmas-snow[hidden], .tag-new[hidden] { display: none; }
 

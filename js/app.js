@@ -32,6 +32,7 @@ function applyTheme() {
   Wallpaper.apply(S().prefs.wallpaper);
   Background.refresh();
   Christmas.apply();
+  Background.setEnabled(S().prefs.particles && !Christmas.active); // the snow takes the particles' place
 }
 
 /* ════════ LIGHT DIRECTION ════════ */
@@ -605,7 +606,7 @@ function accentSwatch(value, color, removable) {
 function themeOptions() { return [{ value: 'dark', label: t('themeDark') }, { value: 'light', label: t('themeLight') }, { value: 'paper', label: t('themePaper') }]; }
 $('#btn-settings').addEventListener('click', () => { wpTab = null; renderSettings(); $('#dlg-settings').showModal(); });
 $('#set-name').addEventListener('change', e => { S().profile.name = e.target.value.trim(); Store.save(); typeGreeting(false); renderAvatar(); });
-$('#set-particles').addEventListener('change', e => { S().prefs.particles = e.target.checked; Store.save(); Background.setEnabled(e.target.checked); });
+$('#set-particles').addEventListener('change', e => { S().prefs.particles = e.target.checked; Store.save(); });
 $('#set-preview').addEventListener('change', e => { S().prefs.preview = e.target.checked; Store.save(); });
 $('#set-newtab').addEventListener('change', e => { S().prefs.newTab = e.target.checked; Store.save(); });
 $('#btn-export').addEventListener('click', () => download(`starttab-backup-${new Date().toISOString().slice(0, 10)}.json`, Store.exportJson()));
@@ -669,7 +670,7 @@ makeSortable($('#link-grid'), '.link-card[data-id]', ids => Store.reorderLinks(c
 setLang(S().profile.lang);
 applyI18n();
 applyTheme();
-Background.init(S().prefs.particles);
+Background.init(S().prefs.particles && !Christmas.active);
 render();
 tickClock(); setInterval(tickClock, 1000);
 typeGreeting(true);

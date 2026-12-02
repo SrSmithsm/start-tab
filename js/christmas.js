@@ -8,7 +8,7 @@ const Christmas = (() => {
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const X = () => S().prefs.xmas;
-  const COL = 4;              // width of one snow column, in px
+  const BOX_COL = 4, TEXT_COL = 1; // width of one snow column, in px
   const rand = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const ease = p => p * p * (3 - 2 * p);
@@ -19,7 +19,7 @@ const Christmas = (() => {
   function season(d = new Date()) { return d.getFullYear() - (d.getMonth() === 0 ? 1 : 0); }
 
   /* ════════ canvas and main loop ════════ */
-  let canvas, ctx, W = 0, H = 0, raf = 0, last = 0, active = false, avalanche = null;
+  let canvas, ctx, W = 0, H = 0, raf = 0, timer = 0, last = 0, active = false, avalanche = null;
   let flakes = [], chunks = [], surfaces = [], scanAt = 0, startFill = 0.4;
   const store = new Map();    // snow per element, kept when the cards are drawn again
 
@@ -39,8 +39,10 @@ const Christmas = (() => {
   }
 
   function loop(now) {
-    raf = requestAnimationFrame(loop);
-    const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    // 30 frames per second; smoother only during the avalanche and while snow flies off the shovel
+    if (avalanche || chunks.length) raf = requestAnimationFrame(loop);
+    else { raf = 0; timer = setTimeout(() => { timer = 0; raf = requestAnimationFrame(loop); }, 27); }
+    const dt = Math.min(0.06, (now - last) / 1000 || 0); last = now;
     if (now > scanAt) { scan(); scanAt = now + 250; }
     measure();
     grow(dt);
@@ -49,8 +51,8 @@ const Christmas = (() => {
     draw();
     if (avalanche) drawAvalanche(now);
   }
-  function start() { if (!active || raf || document.hidden) return; last = performance.now(); raf = requestAnimationFrame(loop); }
-  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  function start() { if (!active || raf || timer || document.hidden) return; last = performance.now(); raf = requestAnimationFrame(loop); }
+  function stop() { cancelAnimationFrame(raf); clearTimeout(timer); raf = timer = 0; }
 
   /* ════════ surfaces: where the snow lands ════════
      base[i] = how far below the element's top the column i rests (NaN: nothing there) */
@@ -63,13 +65,13 @@ const Christmas = (() => {
       if (!n.getClientRects().length) return;
       const key = n.dataset.id ? `${n.className.split(' ')[0]}:${n.dataset.id}` : (n.id || n.className);
       let s = store.get(key);
-      if (!s) { s = { key, born: performance.now(), h: new Float32Array(0), sig: '' }; store.set(key, s); }
+      if (!s) { s = { key, col: text ? TEXT_COL : BOX_COL, born: performance.now(), h: new Float32Array(0), sig: '' }; store.set(key, s); }
       s.el = n; s.text = text; list.push(s);
     };
     document.querySelectorAll(BOXES).forEach(n => add(n, false));
     document.querySelectorAll(TEXTS).forEach(n => add(n, true));
     let f = store.get('floor');
-    if (!f) { f = { key: 'floor', floor: true, born: performance.now(), h: new Float32Array(0), sig: '' }; store.set('floor', f); }
+    if (!f) { f = { key: 'floor', floor: true, col: BOX_COL, born: performance.now(), h: new Float32Array(0), sig: '' }; store.set('floor', f); }
     list.push(f);
     surfaces = list;
   }
@@ -86,14 +88,14 @@ const Christmas = (() => {
   document.fonts?.addEventListener?.('loadingdone', () => { fontsTick++; });
 
   function profile(s, r) {
-    const n = Math.max(0, Math.ceil(r.width / COL)), old = s.h, oldBase = s.base;
+    const n = Math.max(0, Math.ceil(r.width / s.col)), old = s.h, oldBase = s.base;
     s.base = new Float32Array(n); s.cap = new Float32Array(n); s.h = new Float32Array(n);
-    let max;
-    if (s.text) max = textProfile(s, r);
+    let max, edge = null;
+    if (s.text) ({ max, edge } = textProfile(s, r));
     else {
       const rad = s.floor ? 0 : Math.min(parseFloat(getComputedStyle(s.el).borderTopLeftRadius) || 0, r.width / 2, r.height / 2);
       for (let i = 0; i < n; i++) {
-        const x = (i + 0.5) * COL, e = Math.min(x, r.width - x);
+        const x = (i + 0.5) * s.col, e = Math.min(x, r.width - x);
         s.base[i] = e < rad ? rad - Math.sqrt(Math.max(0, rad * rad - (rad - e) ** 2)) : 0;
       }
       max = s.floor ? 34 : clamp(r.height * 0.14, 5, 13);
@@ -101,9 +103,9 @@ const Christmas = (() => {
     const seed = [...s.key].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7);
     const young = performance.now() - s.born < 6000;
     for (let i = 0; i < n; i++) {
-      const x = i * COL, e = Math.min(x + 2, r.width - x);
+      const x = i * s.col, e = Math.min(x + 2, r.width - x);
       const wave = 0.74 + 0.16 * Math.sin(x / 37 + seed) + 0.1 * Math.sin(x / 15 + seed * 2);
-      s.cap[i] = isNaN(s.base[i]) ? 0 : max * wave * (s.floor || s.text ? 1 : clamp(e / 20, 0.12, 1));
+      s.cap[i] = isNaN(s.base[i]) ? 0 : max * wave * (s.floor ? 1 : s.text ? Math.min(1, edge[i] / 4) : clamp(e / 20, 0.12, 1));
       const had = old.length > i && oldBase && !isNaN(oldBase[i]);
       s.h[i] = Math.min(s.cap[i], had ? old[i] : young ? s.cap[i] * startFill : 0);
     }
@@ -129,18 +131,27 @@ const Christmas = (() => {
         if (px * k < 24) continue; // small text stays clean, so it can be read
         size = Math.max(size, px * k);
         g.setTransform(k, 0, 0, k, b.left - r.left, b.top - r.top + fa * k);
-        g.fillText(node.data[i], 0, 0);
+        // fixed-width digits: the letter sits in the middle of its cell
+        const tab = /\d/.test(node.data[i]) && cs.fontVariantNumeric.includes('tabular');
+        const cell = b.width / k - (parseFloat(cs.letterSpacing) || 0);
+        g.fillText(node.data[i], tab ? (cell - g.measureText(node.data[i]).width) / 2 : 0, 0);
       }
     }
     const d = g.getImageData(0, 0, w, h).data;
     for (let i = 0; i < s.base.length; i++) {
       for (let y = 0; y < h; y++) {
-        let ink = false;
-        for (let x = i * COL; x < Math.min(w, (i + 1) * COL); x++) if (d[(y * w + x) * 4 + 3] > 110) { ink = true; break; }
-        if (ink) { s.base[i] = y; break; }
+        if (d[(y * w + i) * 4 + 3] > 110) { s.base[i] = y; break; }
       }
     }
-    return clamp(size * 0.085, 2, 6);
+    // snow rests only on the flatter tops: steep sides and thin points stay clean
+    const raw = s.base.slice(), n = raw.length, edge = new Float32Array(n);
+    for (let a = 0; a < n; a++) {
+      if (isNaN(raw[a])) continue;
+      let b = a; while (b + 1 < n && Math.abs(raw[b + 1] - raw[b]) <= 1.5) b++;
+      for (let i = a; i <= b; i++) { if (b - a < 4) s.base[i] = NaN; else edge[i] = Math.min(i - a, b - i) + 1; }
+      a = b;
+    }
+    return { max: clamp(size * 0.06, 1.8, 4.5), edge };
   }
 
   /* slow growth (a full layer takes about a minute and a half) and settling */
@@ -150,7 +161,7 @@ const Christmas = (() => {
       for (let i = 0; i < n; i++) {
         if (!cap[i]) continue;
         if (h[i] < cap[i]) h[i] = Math.min(cap[i], h[i] + cap[i] * dt / 90);
-        if (i && cap[i - 1] && Math.abs(base[i] - base[i - 1]) < 4) {
+        if (i && cap[i - 1] && Math.abs(base[i] - base[i - 1]) < (s.text ? 2 : 4)) {
           const f = (h[i] - h[i - 1]) * Math.min(0.25, dt * 1.2) * 0.5;
           h[i] -= f; h[i - 1] += f;
         }
@@ -162,7 +173,7 @@ const Christmas = (() => {
   function touch(x, y0, y1) {
     for (const s of surfaces) {
       if (x < s.x || x >= s.x + s.w) continue;
-      const i = Math.floor((x - s.x) / COL);
+      const i = Math.floor((x - s.x) / s.col);
       if (!s.cap || !s.cap[i]) continue;
       const top = s.y + s.base[i] - s.h[i];
       if (y0 <= top + 1 && y1 >= top) return { s, i };
@@ -172,7 +183,7 @@ const Christmas = (() => {
   function deposit({ s, i }, area) {
     for (let k = -2; k <= 2; k++) {
       const j = i + k;
-      if (s.cap[j]) s.h[j] = Math.min(s.cap[j] * 1.25, s.h[j] + area * (3 - Math.abs(k)) / 9 / COL);
+      if (s.cap[j]) s.h[j] = Math.min(s.cap[j] * 1.25, s.h[j] + area * (3 - Math.abs(k)) / 9 / s.col);
     }
   }
 
@@ -215,12 +226,12 @@ const Christmas = (() => {
     const { h, base, cap } = s, n = h.length;
     for (let a = 0; a < n; a++) {
       if (!cap[a] || h[a] < 0.35) continue;
-      let b = a; while (b + 1 < n && cap[b + 1] && h[b + 1] >= 0.35 && Math.abs(base[b + 1] - base[b]) < (s.text ? 5 : 9)) b++;
-      const px = i => s.x + Math.min(s.w, (i + 0.5) * COL), top = i => s.y + base[i] - h[i];
-      const pad = s.text ? 1 : 2;
+      let b = a; while (b + 1 < n && cap[b + 1] && h[b + 1] >= 0.35 && Math.abs(base[b + 1] - base[b]) < (s.text ? 2 : 9)) b++;
+      const px = i => s.x + Math.min(s.w, (i + 0.5) * s.col), top = i => s.y + base[i] - h[i];
+      const pad = s.text ? 0.8 : 2;
       let hi = Infinity, lo = -Infinity;
       for (let i = a; i <= b; i++) { hi = Math.min(hi, top(i)); lo = Math.max(lo, s.y + base[i] + pad); }
-      const L = px(a) - 2.2, R = px(b) + 2.2;
+      const over = s.col / 2 + 0.2, L = px(a) - over, R = px(b) + over;
       ctx.beginPath(); ctx.moveTo(L, s.y + base[a] + pad - 0.5);
       ctx.quadraticCurveTo(L, top(a), px(a), top(a));
       for (let i = a; i < b; i++) ctx.quadraticCurveTo(px(i), top(i), (px(i) + px(i + 1)) / 2, (top(i) + top(i + 1)) / 2);
@@ -319,16 +330,16 @@ const Christmas = (() => {
   function clear(x, y, vx, vy) {
     for (const s of surfaces) {
       if (!s.cap || x + BLADE < s.x || x - BLADE > s.x + s.w) continue;
-      const a = Math.max(0, Math.floor((x - BLADE - s.x) / COL)), b = Math.min(s.h.length - 1, Math.floor((x + BLADE - s.x) / COL));
+      const a = Math.max(0, Math.floor((x - BLADE - s.x) / s.col)), b = Math.min(s.h.length - 1, Math.floor((x + BLADE - s.x) / s.col));
       let removed = 0;
       for (let i = a; i <= b; i++) {
         if (s.h[i] < 0.3) continue;
         const bottom = s.y + s.base[i];
         if (y < bottom - s.h[i] - 12 || y > bottom + (s.floor ? 60 : 24)) continue;
         const cut = Math.min(s.h[i], 5);
-        s.h[i] -= cut; removed += cut * COL;
-        if (Math.random() < 0.35 && chunks.length < 260) {
-          chunks.push({ x: s.x + i * COL, y: bottom - s.h[i] - 3, r: rand(1.2, 3.6), vx: vx * rand(0.4, 1) + rand(-40, 40), vy: vy - rand(40, 150), age: 0 });
+        s.h[i] -= cut; removed += cut * s.col;
+        if (Math.random() < 0.35 * s.col / BOX_COL && chunks.length < 260) {
+          chunks.push({ x: s.x + i * s.col, y: bottom - s.h[i] - 3, r: rand(1.2, 3.6), vx: vx * rand(0.4, 1) + rand(-40, 40), vy: vy - rand(40, 150), age: 0 });
         }
       }
       if (removed > 30) Music.scrape();
@@ -478,5 +489,5 @@ const Christmas = (() => {
   reduced.addEventListener?.('change', resize);
   document.addEventListener('keydown', e => { if (holding && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); hold(false); } }, true);
 
-  return { apply, toggle, markSeen, inSeason, season };
+  return { apply, toggle, markSeen, inSeason, season, get active() { return active; } };
 })();

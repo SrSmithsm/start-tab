@@ -8,27 +8,22 @@
    Inspired by "Liquid Glass" (and the glossy 2000s desktops): translucent
    surfaces that blur and saturate what is behind them, a bright rim on the
    top-left and bottom-right edges, and an inner shade that gives thickness.
-   Slow color clouds behind everything give the glass something to bend. */
+   Color clouds behind everything give the glass something to bend. They stay
+   still: moving them makes the browser blur every glass card again, all the time. */
 
 .ambient { display: none; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 [data-template="glass"] .ambient { display: block; }
 .ambient span {
   position: absolute; width: 52vmax; height: 52vmax; border-radius: 50%;
   filter: blur(70px); opacity: var(--cloud-a, 0.3);
-  animation: drift 38s ease-in-out infinite alternate;
 }
 .ambient span:nth-child(1) { left: -14vmax; top: -18vmax; background: radial-gradient(circle, var(--accent), transparent 68%); }
-.ambient span:nth-child(2) { right: -16vmax; top: 8vmax; animation-duration: 46s; animation-delay: -12s;
+.ambient span:nth-child(2) { right: -16vmax; top: 8vmax;
   background: radial-gradient(circle, oklch(0.7 0.12 250), transparent 68%);
   background: radial-gradient(circle, oklch(from var(--accent) l c calc(h + 75)), transparent 68%); }
-.ambient span:nth-child(3) { left: 22vmax; bottom: -30vmax; animation-duration: 52s; animation-delay: -24s;
+.ambient span:nth-child(3) { left: 22vmax; bottom: -30vmax;
   background: radial-gradient(circle, oklch(0.7 0.1 330), transparent 68%);
   background: radial-gradient(circle, oklch(from var(--accent) 0.7 calc(c * 0.8) calc(h - 95)), transparent 68%); }
-@keyframes drift {
-  0%   { transform: translate(0, 0) scale(1); }
-  50%  { transform: translate(6vmax, 4vmax) scale(1.08); }
-  100% { transform: translate(-4vmax, 7vmax) scale(0.95); }
-}
 
 [data-template="glass"][data-theme="dark"] {
   --cloud-a: 0.32;
