@@ -20,6 +20,7 @@ const Christmas = (() => {
 
   /* ════════ canvas and main loop ════════ */
   let canvas, ctx, W = 0, H = 0, raf = 0, timer = 0, last = 0, active = false, avalanche = null;
+  let smoothUntil = 0;
   let flakes = [], chunks = [], surfaces = [], scanAt = 0, startFill = 0.4;
   const store = new Map();    // snow per element, kept when the cards are drawn again
 
@@ -39,8 +40,8 @@ const Christmas = (() => {
   }
 
   function loop(now) {
-    // 30 frames per second; smoother only during the avalanche and while snow flies off the shovel
-    if (avalanche || chunks.length) raf = requestAnimationFrame(loop);
+    // 30 frames per second; smoother only during the avalanche, while snow flies off the shovel and while a card moves
+    if (avalanche || chunks.length || now < smoothUntil) raf = requestAnimationFrame(loop);
     else { raf = 0; timer = setTimeout(() => { timer = 0; raf = requestAnimationFrame(loop); }, 27); }
     const dt = Math.min(0.06, (now - last) / 1000 || 0); last = now;
     if (now > scanAt) { scan(); scanAt = now + 250; }
@@ -79,6 +80,7 @@ const Christmas = (() => {
   function measure() {
     for (const s of surfaces) {
       const r = s.floor ? { left: 0, top: H, width: W, height: 1 } : s.el.getBoundingClientRect();
+      if (Math.abs(r.top - s.y) > 0.02 || Math.abs(r.left - s.x) > 0.02) smoothUntil = last + 200; // moving: follow it closely
       s.x = r.left; s.y = r.top; s.w = r.width;
       const sig = `${Math.round(r.width)}|${Math.round(r.height)}|${s.text ? s.el.textContent + fontsTick : ''}`;
       if (sig !== s.sig) { s.sig = sig; profile(s, r); }
