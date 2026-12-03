@@ -73,3 +73,15 @@ The **licensor** is the individual or entity offering these terms, and the **sof
 **Your licenses** are all the licenses granted to you for the software under these terms.
 
 **Use** means anything you do with the software requiring one of your licenses.
+
+---
+
+## Additional Permission: Personal Use at Work
+
+This section is not part of the PolyForm Noncommercial License 1.0.0. It is an extra permission from the licensor, and it does not reduce any permission given above.
+
+In addition to the permitted purposes above, any individual may install, run, and modify the software for their own use as a new tab page while working, studying, or freelancing, including for an employer or for paid work, and on a device owned by their employer.
+
+This additional permission does not allow anyone to sell the software or versions of it, to charge for access to it, to offer it as part of a commercial product or service, or to distribute it for a commercial purpose. It also does not allow a company to deploy it centrally to its staff. For those uses, ask the licensor for a separate license.
+
+The notice, patent, violation, and no liability terms above also apply to uses under this additional permission.

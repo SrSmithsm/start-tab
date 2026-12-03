@@ -135,6 +135,7 @@ Start Tab is free. If it helps you, consider supporting it: **[☕ ko-fi.com/srs
 
 - ✅ **You may:** use, study, modify and share it for **personal, study, research or hobby** purposes, and in schools, nonprofits and public institutions.
 - ❌ **You may not:** use it for **commercial purposes**, such as selling Start Tab, charging for a modified version or using it inside a paid product.
+- 💼 **At work:** any individual may use Start Tab for themselves at work or while freelancing. Selling it, or a company deploying it to its staff, needs a separate license. See the [additional permission](LICENSE.md#additional-permission-personal-use-at-work).
 - 📌 **When sharing** the code or a modified version, keep the copyright notice and the license.
 
 Want to use it commercially? Contact the author on [GitHub](https://github.com/SrSmithsm).
