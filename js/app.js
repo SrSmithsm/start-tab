@@ -152,6 +152,11 @@ function render() {
   const r = currentRoute();
   const cat = r.view === 'cat' && Store.cat(r.id);
   if (r.view === 'cat' && !cat) { history.replaceState(null, '', '#/'); }
+  // in glass the page itself cannot fade, so its cards cascade in every time it opens
+  if (S().prefs.template === 'glass') {
+    if (cat && $('#view-cat').hidden) $('#link-grid').innerHTML = '';
+    if (!cat && $('#view-home').hidden) $('#cat-grid').innerHTML = '';
+  }
   $('#view-home').hidden = !!cat;
   $('#view-cat').hidden = !cat;
   if (cat) renderCategory(cat); else renderHome();

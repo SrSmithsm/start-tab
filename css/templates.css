@@ -123,8 +123,10 @@
 [data-template="glass"] .cat-card:not(.has-bg) { overflow: visible; }
 [data-template="glass"] .cat-card.has-bg:hover { box-shadow: var(--glass-volume), var(--glass-shadow-hover); }
 [data-template="glass"] :is(.cat-card, .link-card):active { box-shadow: inset 0 2px 6px oklch(0 0 0 / 0.25), var(--glass-shadow); }
-/* the page enters by sliding only: while a parent fades, the glass inside it cannot
-   see the wallpaper, so the blur would pop in at the end */
+/* the page slides in and each piece fades by itself (the cards cascade in flipRender):
+   while a parent fades, the glass inside it cannot see the wallpaper, so the blur
+   would pop in at the end */
+[data-template="glass"] .view :is(.cat-head .icon-btn, .chip--lg, .cat-head__text, .filter, .cat-head .btn, .section-head .btn, .section-title, .avatar, .greeting, .clock__time, .clock__date, .search) { animation: fade 420ms var(--ease) backwards; }
 [data-template="glass"] .view { animation-name: rise-glass; }
 @keyframes rise-glass { from { transform: translateY(10px); } to { transform: none; } }
 [data-template="glass"] .cat-add { border-radius: 22px; background: oklch(1 0 0 / 0.02); }
