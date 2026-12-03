@@ -119,6 +119,7 @@ const Layout = (() => {
       ${HANDLES.map(h => `<span class="widget__h widget__h--${h}" data-h="${h}" title="${escapeHtml(t('resize'))}"></span>`).join('')}`;
     w.appendChild(ov);
 
+    ov.addEventListener('focusin', () => select(w));
     $('.widget__eye', ov).addEventListener('pointerdown', e => e.stopPropagation());
     $('.widget__eye', ov).addEventListener('click', () => { const it = item(k, w); it.hidden = !it.hidden; apply(); });
 
@@ -263,6 +264,11 @@ const Layout = (() => {
     if (!acts[e.key]) return;
     e.preventDefault(); e.stopImmediatePropagation();
     acts[e.key](); setVars(selected, it); fit();
+  }, true);
+  // pressing an empty area deselects (the page scrollbar does not count)
+  document.addEventListener('pointerdown', e => {
+    if (!editing || e.button !== 0 || e.clientX >= root.clientWidth) return;
+    if (!e.target.closest('.widget__edit, #layout-bar')) { select(null); document.activeElement?.blur(); }
   }, true);
   // while editing, nothing on the page reacts to clicks
   document.addEventListener('click', e => { if (editing && !e.target.closest('#layout-bar, .widget__eye')) { e.preventDefault(); e.stopPropagation(); } }, true);

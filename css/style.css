@@ -612,10 +612,10 @@ html[data-layout="custom"] .widget--categories[data-free] .section-head { margin
 html[data-layout="custom"] [data-template="classic"] .widget--search[data-free] .search { margin: 0; max-width: none; }
 
 /* editor */
-html[data-editing="on"] .widget { outline: 1.5px dashed color-mix(in oklch, var(--accent) 75%, transparent); outline-offset: 8px; border-radius: 14px; }
+html[data-editing="on"] .widget { outline-offset: 8px; border-radius: 14px; }
 html[data-editing="on"] .widget[data-hidden] { display: block !important; opacity: 0.3; }
 html[data-editing="on"] .masthead .widget[data-hidden] { display: flex !important; }
-html[data-editing="on"] .widget.is-moving { outline-style: solid; z-index: 20; }
+html[data-editing="on"] .widget.is-moving { z-index: 20; }
 html[data-editing="on"] .fab-settings { display: none; }
 .widget__edit { position: absolute; inset: -8px; z-index: 30; cursor: grab; touch-action: none; border-radius: 14px; }
 .widget.is-moving .widget__edit { cursor: grabbing; background: color-mix(in oklch, var(--accent) 6%, transparent); }
@@ -634,7 +634,9 @@ html[data-editing="on"] .fab-settings { display: none; }
 .widget__h--ne, .widget__h--nw, .widget__h--se, .widget__h--sw { width: 13px; height: 13px; border-radius: 50%; }
 .widget__h--ne { top: -6px; right: -6px; cursor: nesw-resize; } .widget__h--sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
 .widget__h--nw { top: -6px; left: -6px; cursor: nwse-resize; } .widget__h--se { bottom: -6px; right: -6px; cursor: nwse-resize; }
-html[data-editing="on"] .widget.is-selected { outline-style: solid; outline-color: var(--accent); }
+html[data-editing="on"] .widget.is-selected { outline: 1.5px solid var(--accent); }
+/* only the selected widget shows its frame, name and handles (opacity keeps the eye reachable with Tab) */
+.widget:not(.is-selected) > .widget__edit > * { opacity: 0; pointer-events: none; }
 .layout-guide { position: fixed; z-index: 2500; pointer-events: none; background: var(--accent); opacity: 0.8; }
 .layout-guide--v { top: 0; bottom: 0; left: 50%; width: 1px; }
 .layout-guide--h { left: 0; right: 0; top: 50%; height: 1px; }
