@@ -152,8 +152,8 @@ kbd {
 
 /* ── SEARCH ── */
 .search { position: relative; margin-top: 32px; display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--bevel), var(--edge-rest), var(--shadow-card); transition: border-color var(--fast), box-shadow var(--fast), background var(--fast); }
-.search:hover { border-color: var(--line-strong); box-shadow: var(--bevel), var(--edge-hover), var(--shadow-card); }
-.search:focus-within { border-color: color-mix(in oklch, var(--accent) 55%, var(--line)); box-shadow: var(--bevel), 0 0 0 4px color-mix(in oklch, var(--accent) 14%, transparent), 0 0 0 0 transparent, var(--shadow-card); }
+/* typing looks like hover: no colored ring, the caret already shows the focus */
+.search:is(:hover, :focus-within) { border-color: var(--line-strong); box-shadow: var(--bevel), var(--edge-hover), var(--shadow-card); }
 .search__icon { color: var(--text-3); display: grid; }
 .search input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: none; font-size: 1rem; }
 .search input::placeholder { color: var(--text-3); }
